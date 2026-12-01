@@ -60,7 +60,7 @@ async def notify_order_chat(
         [
             f"🛒 *Нове замовлення {order_id}*",
             "",
-            cart_summary(cart, "USD"),
+            cart_summary(cart, "USD", with_ids=True),
             "",
             f"Ім'я: {order.get('name', '?')}",
             f"Телефон: {order.get('phone', '?')}",

@@ -148,14 +148,16 @@ def _item_total_str(item) -> str:
     return " / ".join(parts) if parts else "—"
 
 
-def cart_summary(cart: Cart, currency: str = "UAH") -> str:
+def cart_summary(cart: Cart, currency: str = "UAH", *, with_ids: bool = False) -> str:
+    """Markdown cart listing; ``with_ids`` adds each product's ID (admin alerts)."""
     if cart.is_empty:
         return "Ваш кошик порожній."
     lines = []
     for item in cart.items:
         mark = " 🔥" if is_on_sale(item.product) else ""
+        item_id = f"\n   ID: `{item.product.id}`" if with_ids else ""
         lines.append(
-            f"• {item.product.name} ×{item.qty} — {_item_total_str(item)}{mark}"
+            f"• {item.product.name} ×{item.qty} — {_item_total_str(item)}{mark}{item_id}"
         )
     total_uah = sum((effective_price_uah(i.product) or 0) * i.qty for i in cart.items)
     total_usd = sum((effective_price(i.product) or 0) * i.qty for i in cart.items)
