@@ -153,6 +153,7 @@ async def _notify_admins(
             f"🔔 *Нове бронювання {booking_id}*",
             "",
             f"Модель: {booking.get('model', '?')}",
+            f"ID: `{booking.get('product_id') or '?'}`",
             f"Клієнт: {booking.get('name', '?')} ({handle})",
             f"Телефон: {booking.get('phone', '?')}",
         ]),

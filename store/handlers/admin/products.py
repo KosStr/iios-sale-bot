@@ -358,7 +358,8 @@ async def _after_delete(
         )
         # Alerts can't hold links, so send the post link to delete it by hand.
         await query.message.reply_text(
-            f"🔗 Пост товару <b>{escape(product.name)}</b> у каналі:\n"
+            f"🔗 Пост товару <b>{escape(product.name)}</b> "
+            f"(<code>{escape(product.id)}</code>) у каналі:\n"
             f"{escape(product.channel_post_url)}",
             parse_mode=ParseMode.HTML,
         )
@@ -451,7 +452,8 @@ async def confirm_delete_sold(update: Update, context: ContextTypes.DEFAULT_TYPE
             f"їх у каналі вручну: <b>{len(leftover_posts)}</b>",
         ]
         lines += [
-            f"• {escape(p.name)}: {escape(p.channel_post_url)}" for p in leftover_posts
+            f"• {escape(p.name)} · <code>{escape(p.id)}</code>: {escape(p.channel_post_url)}"
+            for p in leftover_posts
         ]
 
     # Split into messages under Telegram's 4096-char limit.

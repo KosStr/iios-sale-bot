@@ -123,7 +123,7 @@ export async function handleCallback(request, env, ctx, { catalogKey }) {
 
   const product = productId ? await findProduct(env, catalogKey, productId) : null;
   const page = pageFromReferer(request.headers.get('Referer'), url.origin);
-  const text = alertText({ phone, name, note, product, page });
+  const text = alertText({ phone, name, note, product, productId, page });
 
   const results = await Promise.allSettled(chatIds.map(chatId => sendTelegram(token, chatId, text)));
   const delivered = results.filter(r => r.status === 'fulfilled' && r.value).length;
@@ -204,14 +204,15 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 }
 
-function alertText({ phone, name, note, product, page }) {
+function alertText({ phone, name, note, product, productId, page }) {
   const time = new Date().toLocaleString('uk-UA', {
     timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
   });
   const lines = ['📞 <b>Запит на дзвінок з сайту</b>', ''];
   lines.push(`☎️ <b>${escapeHtml(prettyPhone(phone))}</b>`);
   if (name) lines.push(`👤 ${escapeHtml(name)}`);
-  if (product) lines.push(`📱 Цікавить: ${escapeHtml(product.name)} <code>${escapeHtml(product.id)}</code>`);
+  if (product) lines.push(`📱 Цікавить: ${escapeHtml(product.name)}`, `🆔 ID: <code>${escapeHtml(product.id)}</code>`);
+  else if (productId) lines.push(`📱 Цікавить товар з ID <code>${escapeHtml(productId)}</code> (немає в каталозі)`);
   if (note) lines.push(`💬 ${escapeHtml(note)}`);
   lines.push('', `🕒 ${escapeHtml(time)}${page ? ` · ${escapeHtml(page)}` : ''}`);
   return lines.join('\n');

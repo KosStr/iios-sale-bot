@@ -209,7 +209,7 @@ async def _notify_admins(
         "\n".join([
             f"🔔 *Нове замовлення {order_id}*",
             "",
-            cart_summary(cart, currency),
+            cart_summary(cart, currency, with_ids=True),
             "",
             f"Клієнт: {order.get('name', '?')} ({handle})",
             f"Телефон: {order.get('phone', '?')}",
